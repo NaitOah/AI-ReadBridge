@@ -2,7 +2,7 @@
 
 **[下载「X 快传」](https://github.com/NaitOah/AI-ReadBridge/releases/latest/download/X-Quick-Share.shortcut)** · [先预览全文的「X 传给 AI」](../ios/X%20传给%20AI.shortcut)
 
-本指南适用于 v0.1.0。项目维护者已在 iPhone 上验收新版「X 快传」。两条快捷指令都能从 X App 直接接收公开帖子链接，无需 Mac、Safari 扩展、配对码或 API 密钥。日常使用装「X 快传」即可。希望先逐段核对正文，可以选「X 传给 AI」，它在分享前显示完整预览，支持文本和 Markdown 文件。
+[English setup](IPHONE.en.md) · 本指南介绍中文版。项目维护者已在 iPhone 上验收「X 快传」。两条快捷指令都能从 X App 直接接收公开帖子链接，无需 Mac、Safari 扩展、配对码或 API 密钥。日常使用装「X 快传」即可。希望先逐段核对正文，可以选「X 传给 AI」，它在分享前显示完整预览，支持文本和 Markdown 文件。
 
 ## 安装与使用
 

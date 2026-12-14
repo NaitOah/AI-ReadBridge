@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,22 +8,22 @@
   <script src="popup.js" defer></script>
 </head>
 <body>
-  <header><strong><img src="icons/48.png" alt="" width="23" height="23">AI ReadBridge</strong><button id="reload" type="button">重新读取</button></header>
-  <p id="status" role="status" aria-live="polite">正在读取当前页面…</p>
-  <textarea aria-label="正文预览" id="preview" readonly rows="6" placeholder="没有可预览的内容"></textarea>
+  <header><strong><img src="icons/48.png" alt="" width="23" height="23">AI ReadBridge</strong><button id="reload" type="button" data-zh="重新读取">Read again</button></header>
+  <p id="status" role="status" aria-live="polite"></p>
+  <textarea aria-label="Text preview" id="preview" readonly rows="6" placeholder="No text to preview"></textarea>
   <div class="row">
-    <button id="copy" type="button" disabled>复制文本</button>
-    <button id="share" type="button" disabled>分享</button>
-    <a id="file" hidden download="ReadBridge.txt">存文件</a>
+    <button id="copy" type="button" disabled></button>
+    <button id="share" type="button" disabled data-zh="分享">Share</button>
+    <a id="file" hidden download="ReadBridge.txt" data-zh="存文件">Save file</a>
   </div>
   <details id="setup">
-    <summary>连接 Mac · <span id="server"></span></summary>
-    <label>配对码<input type="password" id="code" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
-    <p>请查看 Mac 项目中的 .local/pairing.txt。仅在可信网络发送。</p>
-    <label><input type="checkbox" id="remember"> 记在本机扩展存储中（未加密）</label>
+    <summary><span data-zh="连接 Mac">Connect to Mac</span> · <span id="server"></span></summary>
+    <label><span data-zh="配对码">Pairing code</span><input type="password" id="code" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+    <p data-zh="请查看 Mac 项目中的 .local/pairing.txt。仅在可信网络发送。">Find the code in .local/pairing.txt on your Mac. Only send over a trusted network.</p>
+    <label><input type="checkbox" id="remember"> <span data-zh="记在本机扩展存储中（未加密）">Remember on this device (unencrypted)</span></label>
   </details>
-  <button id="submit" type="button" disabled>发送到 Mac，生成 Markdown</button>
-  <a id="reader" hidden target="_blank" rel="noreferrer">打开本地阅读页 ↗</a>
+  <button id="submit" type="button" disabled data-zh="发送到 Mac，生成 Markdown">Send to Mac for Markdown</button>
+  <a id="reader" hidden target="_blank" rel="noreferrer" data-zh="打开本地阅读页 ↗">Open local reader ↗</a>
   <p id="notice" role="status" aria-live="polite"></p>
 </body>
 </html>

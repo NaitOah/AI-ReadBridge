@@ -1,36 +1,45 @@
 # Contributing to AI ReadBridge
 
-欢迎报告只能拿到标题、遗漏段落、图片顺序错误或分享中断的案例。请提供可公开分享的规范链接或最小模拟数据。去除跟踪参数，不要附上私信、整篇文章、个人截图、配对码、登录信息或数据库。
+[Home](README.en.md) · [iPhone guide](docs/IPHONE.en.md) · [Browser extension](docs/EXTENSION.en.md) · [Simplified Chinese](CONTRIBUTING.zh-CN.md)
 
-Please send a minimal reproduction, the affected platform and a description of the missing content. Use synthetic examples whenever possible. Never submit private pages, login data, pairing codes or personal exports.
+## Report a problem
+
+[Open an issue](https://github.com/NaitOah/AI-ReadBridge/issues/new/choose) if you get only a title, a missing paragraph, images out of order or an interrupted share. Include the workflow, language, operating system, app and ReadBridge release. Tell us what you expected, what happened and how to reproduce it.
+
+A small synthetic example is ideal. If a public link is essential, remove tracking parameters. Keep private pages, personal screenshots, full articles, login data, pairing codes, exports and databases out of public reports. For security concerns, use the repository's private reporting option when available. Keep sensitive details out of public issues.
 
 ## Offline tests
 
-With Python 3.12 and [uv](https://github.com/astral-sh/uv), run the following from the project root. Reuse an existing virtual environment by skipping the first line.
+Use Python 3.12 and [uv](https://github.com/astral-sh/uv). Run the following from the project root. Skip the first command if you already have a suitable virtual environment. Setup downloads dependencies and a browser. The test suite itself runs offline.
 
 ```sh
 uv venv --python 3.12 .venv
 uv pip install -r requirements-dev.txt
 .venv/bin/python -m playwright install chromium
-.venv/bin/python -m pytest -q -rs
+.venv/bin/python -m pytest -q -rs tests
 ```
 
-Apple Archive and OpenSSL are used for signature checks on macOS. Optional replay tests read public captures from `.local/probes/`. These files are excluded from Git. The 11-photo simulation runs without any captures.
+On macOS, signature checks use Apple Archive and OpenSSL. Some tests replay public page captures from `.local/probes/`. Those inputs are optional and excluded from Git. The 11-photo simulation runs without them. Use the skip reasons in the test output to see which checks ran.
 
 ## Optional live tests
 
-The [public corpus](docs/CASES.md) uses a separate loopback server. Network requests go to the source pages and may include fallback mirrors. A partial result can be the correct behavior for a missing quote.
+**Public X cases.** Follow the [corpus instructions](docs/CASES.en.md#rerun-the-corpus) to start an isolated reader on port 8766. It contacts public source pages and may use third-party mirrors. A missing quote can correctly produce `Partial` and still fail the strict completeness check. See the [v0.1.0 results](TEST-REPORT.en.md) for an example.
 
-To compare the reference article with its public page, structured blocks, mirror, exports and ZIP images, start the default reader and run the command below. It contacts X and FxTwitter to collect missing reference inputs. The inputs stay in `.local/probes/`. Existing captures are preserved.
+**Reference article.** Start the [default reader](README.en.md) on port 8765 and run the command below. It compares the public page, structured blocks, mirror, exports and ZIP images. It fetches missing inputs from X and FxTwitter into `.local/probes/` and preserves existing captures.
 
 ```sh
 .venv/bin/python -m scripts.verify_primary --capture
 ```
 
-For the UI smoke test, install Google Chrome and Playwright WebKit, start the default reader and run `.venv/bin/python scripts/ui_test.py`. This test contacts public sources, loads media, writes screenshots to `verification/` and exercises copy actions. Use a disposable environment.
+**Browser smoke test.** Use a disposable environment with Google Chrome and the default reader running. This test contacts public sources, loads media, saves local screenshots and exercises the clipboard.
+
+```sh
+.venv/bin/python -m playwright install webkit
+.venv/bin/python scripts/ui_test.py
+```
 
 ## Pull requests
 
-Keep each change focused. Include an offline regression test for parser changes. Cover successful extraction, missing text and source failures. If you change the shortcut generator, follow the [iPhone build guide](docs/IPHONE.md) to regenerate only blank templates. Inspect the staged diff before committing. Please avoid uploading third-party articles or images.
+Keep the change focused and describe the behavior you tested. For parser changes, include offline cases for successful extraction, missing text and upstream failures. For extension changes, follow the [extension guide](docs/EXTENSION.en.md). For shortcut changes, use the [iPhone build instructions](docs/IPHONE.en.md) and regenerate only blank templates. State which language and device you checked, and distinguish simulator or replay results from tests on an iPhone.
 
-有关解析阶段、数据格式和可选部署方式，见[架构文档](ARCHITECTURE.md)。如需提交安全相关问题，请优先使用仓库提供的私密报告入口，勿在公开 Issue 中披露敏感信息。
+Review the staged changes before committing. Leave out personal configuration, local captures and third-party articles or images. The [architecture notes](ARCHITECTURE.en.md) describe parsing, data formats and deployment options.

@@ -78,7 +78,7 @@ def replay():
             assert doc['source'] == 'browser' and doc['status'] == 'Complete'
             digest = hashlib.sha256(''.join(doc['text'].split()).encode()).hexdigest()
             assert digest == expected['body_sha256']
-            popup.get_by_text('Markdown 已就绪。').wait_for(timeout=8000)
+            popup.locator('#file[download="ReadBridge.md"]').wait_for(timeout=8000)
             export = popup.locator('#preview').input_value()
             assert len(doc['images']) == expected['images'] and all(img in export for img in doc['images'])
             assert SAMPLE in export and expected['title'] in export

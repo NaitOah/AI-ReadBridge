@@ -34,8 +34,9 @@ def matches(name, raw):
 
 
 @pytest.mark.parametrize("quick", [False, True])
-def test_signed_x_direct_matches_native_actions(quick):
-    model = direct.x_direct(quick=quick)
+@pytest.mark.parametrize("lang", ["zh", "en"])
+def test_signed_x_direct_matches_native_actions(quick, lang):
+    model = direct.x_direct(quick=quick, lang=lang)
     path = direct.HERE / (model["WFWorkflowName"] + ".shortcut")
     binary = path.read_bytes()
     assert binary.startswith(b"AEA1")
@@ -130,9 +131,9 @@ def test_empty_links_and_truncation():
         assert not matches(guard, text)
 
 
-def run_fixture(tweet, *, quick=True, choice=1, source=URL):
+def run_fixture(tweet, *, quick=True, choice=1, source=URL, lang="zh"):
     """Replay native control-flow groups without executing any system action."""
-    model = direct.x_direct(quick=quick)
+    model = direct.x_direct(quick=quick, lang=lang)
     steps = [(a["WFWorkflowActionIdentifier"].removeprefix("is.workflow.actions."),
               a["WFWorkflowActionParameters"]) for a in model["WFWorkflowActions"]]
     groups = defaultdict(list)
@@ -418,3 +419,86 @@ def test_real_multi_photo_caption_fixture():
         output, = log["share"]
         assert post["text"] in output and matches("原帖配图", output) == urls
     assert "11 张图" in log["prompt"][0]
+
+
+EN_MENU = ["Copy and Open ChatGPT", "Share Text", "Share Markdown",
+           "Read Text from Images and Share Markdown"]
+
+
+@pytest.mark.parametrize("quick, name", [(True, "X Quick Share"), (False, "X Preview")])
+def test_english_templates_are_unconfigured_and_keep_multilingual_checks(quick, name):
+    model = direct.x_direct(quick=quick, lang="en")
+    assert model["WFWorkflowName"] == name
+    prompt, = model["WFWorkflowImportQuestions"]
+    assert prompt["DefaultValue"] == "Public posts only"
+    assert "FxTwitter" in prompt["Text"]
+    assert ("pbs.twimg.com" in prompt["Text"]) == quick
+    assert ("clipboard" in prompt["Text"]) == quick
+    original = direct.x_direct(quick=quick)
+    for action, source in zip(model["WFWorkflowActions"], original["WFWorkflowActions"], strict=True):
+        assert action["WFWorkflowActionIdentifier"] == source["WFWorkflowActionIdentifier"]
+        params = action["WFWorkflowActionParameters"]
+        if isinstance(params.get("WFMatchTextPattern"), str):
+            assert params.pop("WFMatchTextPattern") == source["WFWorkflowActionParameters"]["WFMatchTextPattern"]
+        if "WFURL" in params:
+            assert params["WFURL"]["Value"]["string"] in (direct.API + "\ufffc", "\ufffc")
+    # All remaining labels, errors, variable names and rich text must be localized.
+    assert not re.search(r"[\u3400-\u9fff]", str(model))
+    assert all(marker not in str(model) for marker in ("/Users/", "Bearer ", "localhost", "127.0.0.1"))
+
+
+@pytest.mark.parametrize("quick", [True, False])
+@pytest.mark.parametrize("images", [True, False])
+def test_english_delivery_and_ocr(quick, images):
+    tweet = photo_post("原文 🐟\nTexto original")
+    tweet["author"] = {"name": "Example", "screen_name": "example"}
+    second = "https://pbs.twimg.com/media/Second.jpg"
+    if images:
+        tweet["media"]["photos"].append({"url": second})
+    else:
+        del tweet["media"]
+    labels = (EN_MENU if images else EN_MENU[:3]) if quick else EN_MENU[1:3]
+    for i, label in enumerate(labels):
+        events = run_fixture(tweet, lang="en", quick=quick, choice=i, source="分享（" + URL + "?s=20）")
+        assert events["menu"] == [labels]
+        assert not events["errors"]
+        assert bool(events["previewdocument"]) == (not quick)
+        extra = [PHOTO, second] if label == EN_MENU[3] else []
+        assert events["requests"] == [direct.API + "123456", *extra]
+        assert events["ocr"] == extra
+        if label == EN_MENU[0]:
+            assert not events["share"] and events["openapp"] == [True]
+            content, = events["setclipboard"]
+        else:
+            assert not events["openapp"] and not events["setclipboard"]
+            content, = events["share"]
+            if label == EN_MENU[2]:
+                assert content[0] == "ReadBridge.md"
+                content = content[1]
+            elif label == EN_MENU[3]:
+                assert content[0] == "ReadBridge-OCR.md"
+                content = content[1]
+                assert "## Image text (on-device OCR)" in content
+                assert "### Image 1\n\n模拟识别" in content
+                assert "### Image 2\n\n[No text recognized." in content
+        assert content.startswith("> Completeness unknown.")
+        assert "Example @example" in content and "Original post " + URL in content
+        assert tweet["text"] in content and "?s=20" not in content
+        if quick:
+            assert "Completeness unknown" in events["prompt"][0]
+        else:
+            assert events["previewdocument"] == [content]
+
+
+@pytest.mark.parametrize("tweet", [
+    {"id": "123456", "text": "片段 展开全文"},
+    {"id": "123456", "text": "Example", "truncated": "是"},
+    {"id": "123456", "article": {"title": "Title", "preview_text": "Preview"}},
+    {"id": "123457", "text": "Wrong post"},
+])
+def test_english_rejections_never_share(tweet):
+    for quick in [True, False]:
+        events = run_fixture(tweet, lang="en", quick=quick)
+        error, = events["errors"]
+        assert re.match("[A-Z]", error)
+        assert not any(events[k] for k in ("menu", "share", "openapp", "setclipboard", "ocr"))

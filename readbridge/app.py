@@ -19,6 +19,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from pydantic import BaseModel, Field
 
 from .export import byline, export, image_map, image_sources, render_body
+from .i18n import language, preferred, presented, tr
 from .network import FetchError, Rejected, canonicalize, fetch
 from .store import Service, Store
 
@@ -26,8 +27,9 @@ ROOT = Path(__file__).resolve().parent
 TEMPLATES = Environment(
     loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape()
 )
-TEMPLATES.globals.update(render_body=render_body, byline=byline)
+TEMPLATES.globals.update(render_body=render_body, byline=byline, tr=tr)
 PREFIX = "AI ReadBridge 未获取正文"
+EN_PREFIX = "AI ReadBridge could not read"
 MAX_INPUT = 2_000_000
 CSP = "default-src 'none'; img-src 'self' https://pbs.twimg.com; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
 SECURE = {
@@ -65,16 +67,37 @@ class Share(BaseModel):
 
 def view(name, **context):
     return HTMLResponse(
-        TEMPLATES.get_template(name + ".html").render(**context), headers=SECURE
+        TEMPLATES.get_template(name + ".html").render(lang=language.get(), **context), headers=SECURE
     )
+
+
+async def localize(request, call_next):
+    # The signed paired shortcuts check a fixed error prefix. Legacy templates
+    # expect Chinese even when iOS supplies an English Accept-Language header.
+    if request.url.path == "/api/shortcut":
+        lang = "en" if request.query_params.get("lang") == "en" else "zh-CN"
+    else:
+        lang = preferred(request.headers.get("accept-language", ""))
+    token = language.set(lang)
+    try:
+        response = await call_next(request)
+        response.headers["Content-Language"] = lang
+        response.headers.add_vary_header("Accept-Language")
+        return response
+    finally:
+        language.reset(token)
 
 
 def error(request, detail, code):
     if request.url.path == "/api/shortcut":
+        if language.get() == "en":
+            return PlainTextResponse(
+                EN_PREFIX + " this link. " + tr(detail), status_code=code, headers=SECURE
+            )
         return PlainTextResponse(
             PREFIX + "。" + detail, status_code=code, headers=SECURE
         )
-    return JSONResponse({"detail": detail}, status_code=code, headers=SECURE)
+    return JSONResponse({"detail": tr(detail)}, status_code=code, headers=SECURE)
 
 
 def public_routes(app, store):
@@ -89,6 +112,7 @@ def public_routes(app, store):
     def serve(d, fmt):
         if not d:
             raise HTTPException(404, "链接无效、过期或已撤销")
+        d = presented(d)
         if fmt == "md":
             return PlainTextResponse(
                 export(d), media_type="text/markdown", headers=SECURE
@@ -158,7 +182,13 @@ def create_app(directory=None, public_only=False, lan_host=None):
     store = Store(directory / "readbridge.sqlite")
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     public_routes(app, store)
+
+    @app.exception_handler(HTTPException)
+    async def http_error(request, exc):
+        return error(request, exc.detail, exc.status_code)
+
     if public_only:
+        app.middleware("http")(localize)
         return app
     service = Service(store)
     pictures = OrderedDict()
@@ -239,6 +269,8 @@ def create_app(directory=None, public_only=False, lan_host=None):
         response.headers.update(cors)
         return response
 
+    app.middleware("http")(localize)
+
     @app.exception_handler(Rejected)
     async def rejected(request, exc):
         return error(request, str(exc), 422)
@@ -263,16 +295,23 @@ def create_app(directory=None, public_only=False, lan_host=None):
 
     @app.get("/api/health")
     async def health():
+        resolvers = service.pipe.health
+        if language.get() == "en":
+            resolvers = {
+                name: {**info, "last": {**info["last"], "reason": tr(info["last"]["reason"])}}
+                if info["last"] else info
+                for name, info in resolvers.items()
+            }
         return {
             "status": "ok",
             "active": len(service.active),
-            "resolvers": service.pipe.health,
+            "resolvers": resolvers,
             "lan": bool(lan_host),
         }
 
     @app.post("/api/resolve")
     async def resolve(data: Input):
-        return await service.resolve(*data.urls(), data.refresh)
+        return presented(await service.resolve(*data.urls(), data.refresh))
 
     @app.post("/api/tasks", status_code=202)
     async def submit(data: Input):
@@ -297,6 +336,12 @@ def create_app(directory=None, public_only=False, lan_host=None):
     async def shortcut(data: Input):
         d = await resolve(data)
         if d.status != "Complete":
+            if language.get() == "en":
+                return PlainTextResponse(
+                    f"{EN_PREFIX} this link ({d.status}). "
+                    + " ".join(d.warnings)
+                    + " Check the original page or import the text on your Mac."
+                )
             advice = (
                 "请回到 X App 核对原帖、引用和后续回复。"
                 if d.platform == "x"
@@ -323,13 +368,13 @@ def create_app(directory=None, public_only=False, lan_host=None):
         d.url = original
         if service.generation == generation:
             store.save(d)
-        return d
+        return presented(d)
 
     def load(doc_id):
         d = store.get(doc_id)
         if not d:
             raise HTTPException(404, "记录不存在")
-        return d
+        return presented(d)
 
     @app.get("/read/{doc_id}")
     async def read(doc_id: str):

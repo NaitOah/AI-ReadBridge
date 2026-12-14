@@ -1,6 +1,7 @@
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
 
+from .i18n import language, tr
 from .model import esc, safe_link
 
 
@@ -16,9 +17,10 @@ def export(d, md=True):
         parts.append("# " + esc(d.title) if md else d.title)
     if byline(d):
         parts.append(esc(byline(d)) if md else byline(d))
-    parts.append("原文 " + (safe_link(d.url) or d.canonical_url))
+    parts.append(tr("原文") + " " + (safe_link(d.url) or d.canonical_url))
     if d.status != "Complete":
-        parts.append(f"【{d.status}】" + " · ".join(d.warnings))
+        prefix = f"[{d.status}] " if language.get() == "en" else f"【{d.status}】"
+        parts.append(prefix + " · ".join(d.warnings))
     parts.append(d.markdown if md else d.text)
     if not md:
         parts.extend(d.images)
@@ -26,7 +28,7 @@ def export(d, md=True):
             parts.extend([m.poster, m.url])
     for title, children in [("引用", d.quotes), ("作者线程", d.thread)]:
         if children:
-            parts.append(("## " if md else "") + title)
+            parts.append(("## " if md else "") + tr(title))
             parts.extend(export(c, md).strip() for c in children)
     return "\n\n".join(p for p in parts if p) + "\n"
 
@@ -72,7 +74,7 @@ def render_body(md, images=None):
                 node.attrs = {
                     "src": href,
                     "loading": "lazy",
-                    "alt": node.get("alt", "") or "原图",
+                    "alt": node.get("alt", "") or tr("原图"),
                     "referrerpolicy": "no-referrer",
                 }
                 node.wrap(
@@ -84,7 +86,7 @@ def render_body(md, images=None):
                 anchor = tree.new_tag(
                     "a", href=src, rel="noreferrer noopener", target="_blank"
                 )
-                anchor.string = "查看原图"
+                anchor.string = tr("查看原图")
                 node.replace_with(anchor)
             else:
                 node.decompose()

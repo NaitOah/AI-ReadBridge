@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="{{lang}}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -26,23 +26,23 @@
 {% elif key=='chevron' %}<path d="m9 6 6 6-6 6"/>
 {% endif %}</svg>
 {%- endmacro %}
-{% macro status(s) %}<span class="badge {{s}}">{% if s=='Complete' %}{{icon('check')}}{% endif %}{{{'Complete':'完整','Partial':'部分','Unknown':'待核实','Failed':'失败'}[s]}}</span>{% endmacro %}
+{% macro status(s) %}<span class="badge {{s}}">{% if s=='Complete' %}{{icon('check')}}{% endif %}{{{'Complete':tr('完整'),'Partial':tr('部分'),'Unknown':tr('待核实'),'Failed':tr('失败')}[s]}}</span>{% endmacro %}
 <main class="{% block layout %}workspace{% endblock %}">
 <header>
 <a class="brand" href="/"><img src="/static/bridge.svg" width="36" height="36" alt=""><span>AI ReadBridge</span></a>
-{% block header %}<span id="health"><i></i>本地服务在线</span>{% endblock %}
+{% block header %}<span id="health"><i></i>{{tr('本地服务在线')}}</span>{% endblock %}
 </header>
 {% block body %}{% endblock %}
 </main>
 <div role="status" aria-live="polite" id="toast" hidden></div>
 <dialog id="importer">
 <form id="importForm">
-<div class="bar"><strong>导入可见内容</strong><button type="button" data-close aria-label="关闭">✕</button></div>
-<label>原始链接<input type="url" id="original" placeholder="https://" required></label>
-<label>导入格式<select id="format"><option value="text">纯文本</option><option value="html">网页 HTML</option></select></label>
-<label>正文<textarea required rows="7" id="content" placeholder="只粘贴你有权阅读的正文或网页片段"></textarea></label>
-<p class="muted">导入内容仅保存在本机，不会发给镜像服务。</p>
-<button class="primary">导入并阅读</button>
+<div class="bar"><strong>{{tr('导入可见内容')}}</strong><button type="button" data-close aria-label="{{tr('关闭')}}">✕</button></div>
+<label>{{tr('原始链接')}}<input type="url" id="original" placeholder="https://" required></label>
+<label>{{tr('导入格式')}}<select id="format"><option value="text">{{tr('纯文本')}}</option><option value="html">{{tr('网页 HTML')}}</option></select></label>
+<label>{{tr('正文')}}<textarea required rows="7" id="content" placeholder="{{tr('只粘贴你有权阅读的正文或网页片段')}}"></textarea></label>
+<p class="muted">{{tr('导入内容仅保存在本机，不会发给镜像服务。')}}</p>
+<button class="primary">{{tr('导入并阅读')}}</button>
 </form>
 </dialog>
 </body></html>

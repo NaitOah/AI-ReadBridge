@@ -59,7 +59,7 @@
 
 ## 复测步骤
 
-按 [README](../README.md) 安装开发依赖，在项目根目录打开两个终端。第一个终端启动独立的测试实例。该实例会请求公开页面，必要时联系第三方镜像，并在本地保存缓存。
+按 [README](../README.zh-CN.md) 安装开发依赖，在项目根目录打开两个终端。第一个终端启动独立的测试实例。该实例会请求公开页面，必要时联系第三方镜像，并在本地保存缓存。
 
 ```sh
 RB_DIR=.local/live .venv/bin/python -m uvicorn readbridge.main:app --host 127.0.0.1 --port 8766 --no-proxy-headers --no-access-log

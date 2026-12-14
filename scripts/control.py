@@ -4,6 +4,7 @@ import http.client
 import ipaddress
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -19,6 +20,11 @@ PID = LOCAL / "server.pid"
 LOG = LOCAL / "server.log"
 PY = ROOT / ".venv/bin/python"
 MODULE = "readbridge.server"
+
+
+def message(en, zh):
+    locale = os.getenv("LC_ALL") or os.getenv("LC_MESSAGES") or os.getenv("LANG", "")
+    return zh if re.match(r"^zh(?:[-_.@]|$)", locale, re.IGNORECASE) else en
 
 
 def ours(pid):
@@ -46,7 +52,10 @@ def private_ipv4():
             for net in ("192.168.0.0/16", "172.16.0.0/12", "10.0.0.0/8")
         ):
             return addr
-    sys.exit("未找到可信局域网 IPv4，未启动局域网模式。")
+    sys.exit(message(
+        "No private IPv4 address found. LAN mode did not start.",
+        "未找到可信局域网 IPv4，未启动局域网模式。",
+    ))
 
 
 def health():
@@ -61,13 +70,16 @@ def health():
 
 
 def show(host):
-    print("AI ReadBridge 已启动  http://127.0.0.1:8765")
+    print(message("AI ReadBridge is running", "AI ReadBridge 已启动"), " http://127.0.0.1:8765")
     if host:
-        print("仅供可信 Wi-Fi 使用，HTTP 传输未加密。")
-        print(f"iPhone 地址  http://{host}:8765")
+        print(message(
+            "Use trusted Wi-Fi only. HTTP traffic is unencrypted.",
+            "仅供可信 Wi-Fi 使用，HTTP 传输未加密。",
+        ))
+        print(message("iPhone URL", "iPhone 地址"), f" http://{host}:8765")
         if sys.stdout.isatty():
-            print("本地配对码 ", (LOCAL / "pairing.txt").read_text().strip())
-    print("配对码保存在", LOCAL / "pairing.txt")
+            print(message("Pairing code ", "本地配对码 "), (LOCAL / "pairing.txt").read_text().strip())
+    print(message("Pairing code saved in", "配对码保存在"), LOCAL / "pairing.txt")
 
 
 def main():
@@ -85,18 +97,24 @@ def main():
                     break
                 time.sleep(0.1)
             if ours(pid):
-                sys.exit("服务尚未退出，请查看 .local/server.log")
+                sys.exit(message(
+                    "The service is still running. Check .local/server.log.",
+                    "服务尚未退出，请查看 .local/server.log",
+                ))
         PID.unlink(missing_ok=True)
-        print("AI ReadBridge 已停止" if running else "本项目没有正在运行的服务")
+        print(
+            message("AI ReadBridge stopped.", "AI ReadBridge 已停止")
+            if running else message("No service is running for this project.", "本项目没有正在运行的服务")
+        )
         return
     if sys.argv[2:] not in ([], ["--lan"]):
-        sys.exit("用法 ./start.command [--lan]")
+        sys.exit(message("Usage", "用法") + " ./start.command [--lan]")
     desired = private_ipv4() if "--lan" in sys.argv else ""
     if running:
         if host != desired:
-            sys.exit("切换模式前请运行 ./stop.command")
+            sys.exit(message("Run ./stop.command before switching modes.", "切换模式前请运行 ./stop.command"))
         if not health():
-            sys.exit("启动检查未通过，请查看 .local/server.log")
+            sys.exit(message("Startup check failed. See .local/server.log.", "启动检查未通过，请查看 .local/server.log"))
         show(host)
         return
     env = {**os.environ, "RB_DIR": str(LOCAL), "RB_LAN_HOST": desired}
@@ -121,7 +139,10 @@ def main():
                 return
     if proc.poll() is None:
         proc.terminate()
-    sys.exit("启动失败，请检查 8765 端口与 .local/server.log")
+    sys.exit(message(
+        "Startup failed. Check port 8765 and .local/server.log.",
+        "启动失败，请检查 8765 端口与 .local/server.log",
+    ))
 
 
 if __name__ == "__main__":

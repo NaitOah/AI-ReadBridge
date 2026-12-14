@@ -1,8 +1,8 @@
 {% macro prose(d) %}
-{% if d.warnings %}<aside role="note"><strong>{{d.status}}</strong> · {{d.warnings|join('。')}}</aside>{% endif %}
+{% if d.warnings %}<aside role="note"><strong>{{d.status}}</strong> · {{d.warnings|join(' ' if lang=='en' else '。')}}</aside>{% endif %}
 <div class="prose">{{render_body(d.markdown,images|default(none))|safe}}</div>
-{% for q in d.quotes %}<blockquote class="quote"><a href="{{q.canonical_url}}" rel="noreferrer">引用 · {{byline(q)}}</a>{% if q.title %}<h3>{{q.title}}</h3>{% endif %}{{prose(q)}}</blockquote>{% endfor %}
-{% if d.thread %}<h2>作者线程 · {{d.thread|length}}</h2>
+{% for q in d.quotes %}<blockquote class="quote"><a href="{{q.canonical_url}}" rel="noreferrer">{{tr('引用')}} · {{byline(q)}}</a>{% if q.title %}<h3>{{q.title}}</h3>{% endif %}{{prose(q)}}</blockquote>{% endfor %}
+{% if d.thread %}<h2>{{tr('作者线程')}} · {{d.thread|length}}</h2>
 {% for t in d.thread %}<section class="reply"><a href="{{t.canonical_url}}" rel="noreferrer">{{loop.index}} · {{byline(t)}}</a>{{prose(t)}}</section>{% endfor %}
 {% endif %}
 {% endmacro %}

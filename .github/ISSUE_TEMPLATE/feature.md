@@ -1,12 +1,17 @@
 ---
-name: 功能建议 · Feature request
-about: Suggest a source, output format or workflow
+name: Feature request
+about: Suggest a source, output format or sharing workflow
 ---
 
-### 使用场景 · What are you trying to do?
+### What are you trying to do?
 
-### 期望的结果 · What would help?
+<!-- Which app or shortcut are you using? Where do you get stuck? -->
 
-### 可公开的示例 · Optional public example
+### What would help?
 
-请勿附上私人内容或访问凭据。Please leave out private data and credentials.
+<!-- Describe the result you want and how you would use it. -->
+
+### Optional public example
+
+Use a small synthetic example or a public URL with tracking parameters removed.
+Leave out private content, login data, pairing codes and personal exports.

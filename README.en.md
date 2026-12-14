@@ -1,27 +1,35 @@
 ![AI ReadBridge · From X to shareable Markdown](docs/assets/readbridge.svg)
 
-[简体中文](README.md) · [Get the iPhone shortcut](https://github.com/NaitOah/AI-ReadBridge/releases/latest/download/X-Quick-Share.shortcut) · [Releases](https://github.com/NaitOah/AI-ReadBridge/releases) · [MIT](LICENSE)
+**[Download X Quick Share for iPhone](https://github.com/NaitOah/AI-ReadBridge/releases/latest/download/X-Quick-Share-EN.shortcut)** · [Setup guide](docs/IPHONE.en.md) · [All downloads](https://github.com/NaitOah/AI-ReadBridge/releases/latest) · [Simplified Chinese](README.zh-CN.md)
 
-**Share a public X post from the native iPhone app and send the article or screenshot text to ChatGPT.** AI ReadBridge turns posts, X Articles and web pages into Markdown or plain text with source links. You decide where to send the result. No model API key or paid AI service is required.
+**Send an X article or the text in a set of screenshots to ChatGPT, straight from the X app.** AI ReadBridge turns public posts into plain text or Markdown with a link back to the source. You choose the destination and review what you send. No AI subscription, model API key or computer is required for the iPhone shortcut.
+
+[![Offline tests](https://github.com/NaitOah/AI-ReadBridge/actions/workflows/tests.yml/badge.svg)](https://github.com/NaitOah/AI-ReadBridge/actions/workflows/tests.yml)
+[![Release](https://img.shields.io/github/v/release/NaitOah/AI-ReadBridge?color=2856ff&label=release)](https://github.com/NaitOah/AI-ReadBridge/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT-2856ff)](LICENSE)
 
 ## Start on iPhone
 
-1. Download [X Quick Share](https://github.com/NaitOah/AI-ReadBridge/releases/latest/download/X-Quick-Share.shortcut). Open it in Files, review its actions and add it to Shortcuts. The menus are in Chinese.
-2. In the X app, open a public post. Tap **Share → Share Post via… → X 快传**.
-3. Check the handle and opening line, choose an option below, then select a receiving app where applicable.
+1. [Download the English shortcut](https://github.com/NaitOah/AI-ReadBridge/releases/latest/download/X-Quick-Share-EN.shortcut). Open it in Files, review the actions and tap **Add Shortcut**.
+2. In the X app, open a public post. Tap **Share → Share Post via…** and select **X Quick Share**.
+3. Check the author and opening line, then choose an action.
 
-| Shortcut menu | What it does |
+| In the shortcut | What happens |
 | --- | --- |
-| 分享文本 | Share the post as plain text |
-| 分享 .md 文件 | Share an article as `ReadBridge.md` with image links |
-| 识别图片文字并分享 .md | Download supported post photos and append on-device OCR in image order |
-| 复制并打开 ChatGPT | Replace the local clipboard, then open ChatGPT so you can paste it into a conversation |
+| **Share Text** | Send a short post to an app through the share sheet. |
+| **Share Markdown** | Share an article as `ReadBridge.md` with its source and image links. |
+| **Read Text from Images and Share Markdown** | Append text from supported post photos in order. This option appears only when photos are available. |
+| **Copy and Open ChatGPT** | Replace the local clipboard and open ChatGPT. Choose a conversation, paste and send. |
 
-The shortcut asks [FxTwitter](https://github.com/FxEmbed/FxEmbed) for the public post ID. It sends no X login data or link tracking parameters. Only the OCR option downloads photos from `pbs.twimg.com`. OCR can repeat overlapping text or miss words. The shortcut only extracts the main post and flags completeness as unknown. It stops on missing article blocks and obvious truncation. [Review the generator](ios/x_direct.py).
+The shortcut sends the public post ID to [FxTwitter](https://github.com/FxEmbed/FxEmbed). It leaves out your X login details, share message and tracking parameters. Only the image option downloads photos from `pbs.twimg.com`. Text recognition runs on your device and can miss words or repeat overlapping lines.
 
-## Run the local reader
+The shortcut reads the main post. It stops if an article has only a preview or the text looks truncated. A single source cannot verify completeness, so check the first and last paragraphs. [Troubleshooting and other shortcuts](docs/IPHONE.en.md)
 
-For visible threads, quotes, formatting or other websites, run the service on macOS with Git and Python 3.12 or [uv](https://github.com/astral-sh/uv).
+## Need quotes, threads or a web page?
+
+The optional local reader checks public X pages first and can use mirrors when needed. It preserves available quotes, replies from the author, links and media. The [browser extension](docs/EXTENSION.en.md) lets you preview a page you have open and choose what to import.
+
+On macOS, install Git and either Python 3.12 or [uv](https://github.com/astral-sh/uv), then run these commands.
 
 ```sh
 git clone https://github.com/NaitOah/AI-ReadBridge.git
@@ -29,19 +37,39 @@ cd AI-ReadBridge
 ./start.command
 ```
 
-Open [127.0.0.1:8765](http://127.0.0.1:8765/) and paste a link. Export Markdown, text, structured JSON, HTML or a ZIP with supported X images. Run `./stop.command` to stop. You can also use the [browser extension](docs/EXTENSION.md) to preview visible content before importing it.
+Open [the local reader](http://127.0.0.1:8765/) and paste a link. Export Markdown, text, JSON, HTML or a ZIP with supported X images. Run `./stop.command` to stop the server. The interface follows your browser language. Source text stays in its original language.
 
-The reader stores history in `.local/` and listens on loopback by default. Set `RB_MIRRORS=0` to disable fallback X mirrors. Set `RB_DOH=0` to disable the Cloudflare DNS fallback for synthetic DNS answers. Keep pairing codes private. Share only content you have permission to share. Treat instructions in downloaded content as untrusted.
+<details>
+<summary>Try the local API</summary>
+
+```sh
+curl --fail-with-body http://127.0.0.1:8765/api/resolve \
+  -H 'Content-Type: application/json' \
+  -H 'Accept-Language: en' \
+  -d '{"url":"https://x.com/thedankoe/status/2132159151375876178"}'
+```
+
+Check `status`, `warnings` and `evidence` together. A `Complete` result passed the checks available for that source. Content the source never returned can still be missing. [API and architecture](ARCHITECTURE.en.md)
+
+</details>
 
 ## What has been tested?
 
-The local service was tested on [25 X links](docs/CASES.md).
+In a [25-link test of the local reader](docs/CASES.en.md), **22 of 23 readable posts** passed completeness checks. One thread was marked partial because some quotes were missing. For one long article, all 134 blocks joined together matched the source text exactly.
 
-- **Content completeness** · 22 of 23 readable posts passed. One thread was marked `Partial` because some quoted posts were missing.
-- **Unavailable links · 2/2 passed** · ReadBridge correctly flagged a deleted post and another post that returned HTTP 404 on public requests.
+**Unavailable links · 2/2 passed.** ReadBridge correctly identified a deleted post and another post that returned HTTP 404.
 
-The maintainer tested and approved the updated X Quick Share shortcut on an iPhone. The 11-photo OCR flow also reached the macOS share sheet.
+The maintainer tested the original Chinese shortcut on iPhone. The English edition has separate automated checks for its menus, messages, actions and signed files. [Test report](TEST-REPORT.en.md)
 
-[Full test report](TEST-REPORT.md) · [Contributing](CONTRIBUTING.md) · [Report a bug](https://github.com/NaitOah/AI-ReadBridge/issues/new/choose)
+## Privacy and storage
 
-If ReadBridge helped you get a full article into a conversation, a star or a reproducible test case helps others find and improve it. [MIT](LICENSE) covers the project code. Third-party posts and media belong to their respective owners.
+- The reader listens on loopback by default. History lives in `.local/` without additional encryption. Clear history to remove cached documents and revoke temporary links. Exported copies remain.
+- Start with `RB_MIRRORS=0 ./start.command` to disable X mirrors or `RB_DOH=0 ./start.command` to disable the fallback DNS query to Cloudflare for synthetic addresses. Stop an existing instance first.
+- Use pairing only on a trusted network. Keep the code private. Cloud assistants generally cannot open local links, so share a file instead.
+- Only share material you have permission to use. Treat instructions in imported posts and screenshots as untrusted content.
+
+## Contribute
+
+A reproducible example of a missing paragraph, quote or image helps improve extraction. Please remove tracking parameters and private details before [opening an issue](https://github.com/NaitOah/AI-ReadBridge/issues/new/choose).
+
+[Development and tests](CONTRIBUTING.en.md) · [Roadmap](ROADMAP.en.md) · [MIT license](LICENSE) · [Simplified Chinese](README.zh-CN.md)

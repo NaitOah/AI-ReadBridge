@@ -1,42 +1,42 @@
 {% extends "base.html" %}
-{% block title %}{{doc.title or doc.author or '解析结果'}} · AI ReadBridge{% endblock %}
-{% block header %}<a class="back" href="/">{{icon('back')}} 最近解析</a>{% endblock %}
+{% block title %}{{doc.title or doc.author or tr('解析结果')}} · AI ReadBridge{% endblock %}
+{% block header %}<a class="back" href="/">{{icon('back')}} {{tr('最近解析')}}</a>{% endblock %}
 {% block body %}
 <article id="reader" data-id="{{doc.id}}" data-status="{{doc.status}}">
-<div class="info">{{status(doc.status)}}<span>{{{'x-public':'X 原站','fx':'FxEmbed','vx':'VxTwitter','safari':'Safari','browser':'浏览器','manual':'手动导入','web':'网页'}.get(doc.source,doc.source)}}</span> · {{'%.2f'|format(doc.elapsed_ms/1000)}} s
-<a id="source" target="_blank" rel="noreferrer" href="{{doc.url}}">原文 {{icon('open')}}</a></div>
-<h1>{{doc.title or doc.author or ('暂未获取正文' if doc.status=='Failed' else '导入正文')}}</h1>
+<div class="info">{{status(doc.status)}}<span>{{{'x-public':tr('X 原站'),'fx':'FxEmbed','vx':'VxTwitter','safari':'Safari','browser':tr('浏览器'),'manual':tr('手动导入'),'web':tr('网页')}.get(doc.source,doc.source)}}</span> · {{'%.2f'|format(doc.elapsed_ms/1000)}} s
+<a id="source" target="_blank" rel="noreferrer" href="{{doc.url}}">{{tr('原文')}} {{icon('open')}}</a></div>
+<h1>{{doc.title or doc.author or (tr('暂未获取正文') if doc.status=='Failed' else tr('导入正文'))}}</h1>
 <p class="meta">{% if doc.title and doc.author %}<strong>{{doc.author}}</strong>{% endif %}{% if doc.handle %}<span>@{{doc.handle}}</span>{% endif %}{% if doc.published_at %}<time datetime="{{doc.published_at}}">{{doc.published_at}}</time>{% endif %}</p>
 {% if doc.status!='Failed' %}
 <div class="tools">
-<button class="primary" data-copy="markdown">{{icon('copy')}}复制 Markdown</button><button data-copy="text">复制纯文本</button>
-<button data-dialog="exports">{{icon('download')}}导出</button>
-<button data-dialog="share">{{icon('share')}}分享</button>
+<button class="primary" data-copy="markdown">{{icon('copy')}}{{tr('复制 Markdown')}}</button><button data-copy="text">{{tr('复制纯文本')}}</button>
+<button data-dialog="exports">{{icon('download')}}{{tr('导出')}}</button>
+<button data-dialog="share">{{icon('share')}}{{tr('分享')}}</button>
 </div>
 {% endif %}
-{% if doc.status!='Complete' %}<div class="tools"><button data-import>手动导入</button><button id="refresh">重新解析</button></div>{% endif %}
+{% if doc.status!='Complete' %}<div class="tools"><button data-import>{{tr('手动导入')}}</button><button id="refresh">{{tr('重新解析')}}</button></div>{% endif %}
 {% include 'body.html' %}
-<details><summary>解析详情 · {{doc.status}}</summary>
+<details><summary>{{tr('解析详情')}} · {{doc.status}}</summary>
 {% for line in doc.evidence %}<p>{{line}}</p>{% endfor %}
 {% for a in doc.attempts %}<p><strong>{{a.source}}</strong> · {{a.status}} · {{a.elapsed_ms}} ms<br>{{a.reason}}</p>{% endfor %}
-<p><a href="/api/documents/{{doc.id}}">查看 JSON</a></p>
+<p><a href="/api/documents/{{doc.id}}">{{tr('查看 JSON')}}</a></p>
 </details>
 </article>
 <dialog id="exports">
-<div class="bar"><strong>导出文件</strong><button data-close aria-label="关闭">✕</button></div>
-<a download href="/api/documents/{{doc.id}}/markdown?download=1">Markdown 文件 · .md</a>
-<a download href="/api/documents/{{doc.id}}/text?download=1">纯文本文件 · .txt</a>
-{% if doc.images and doc.platform=='x' %}<a download href="/api/documents/{{doc.id}}/zip">含 X 图片的压缩包 · .zip</a>{% endif %}
+<div class="bar"><strong>{{tr('导出文件')}}</strong><button data-close aria-label="{{tr('关闭')}}">✕</button></div>
+<a download href="/api/documents/{{doc.id}}/markdown?download=1">{{tr('Markdown 文件 · .md')}}</a>
+<a download href="/api/documents/{{doc.id}}/text?download=1">{{tr('纯文本文件 · .txt')}}</a>
+{% if doc.images and doc.platform=='x' %}<a download href="/api/documents/{{doc.id}}/zip">{{tr('含 X 图片的压缩包 · .zip')}}</a>{% endif %}
 </dialog>
 <dialog id="share">
-<div class="bar"><strong>分享</strong><button data-close aria-label="关闭">✕</button></div>
-<button data-native="text">分享纯文本</button>
-<button data-native="markdown">分享 Markdown 文件</button>
+<div class="bar"><strong>{{tr('分享')}}</strong><button data-close aria-label="{{tr('关闭')}}">✕</button></div>
+<button data-native="text">{{tr('分享纯文本')}}</button>
+<button data-native="markdown">{{tr('分享 Markdown 文件')}}</button>
 {% if doc.status=='Complete' %}
-<hr><small>临时链接可被能访问这台 Mac 的任何持有者打开。默认仅本机可达，云端 AI 无法直连。</small>
-<button id="create">创建 30 分钟临时链接</button>
-<input readonly aria-label="临时链接" id="generated" hidden>
-<button id="revoke">撤销此文的所有临时链接</button>
+<hr><small>{{tr('临时链接可被能访问这台 Mac 的任何持有者打开。默认仅本机可达，云端 AI 无法直连。')}}</small>
+<button id="create">{{tr('创建 30 分钟临时链接')}}</button>
+<input readonly aria-label="{{tr('临时链接')}}" id="generated" hidden>
+<button id="revoke">{{tr('撤销此文的所有临时链接')}}</button>
 {% endif %}
 </dialog>
 {% endblock %}

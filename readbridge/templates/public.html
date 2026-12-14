@@ -1,11 +1,11 @@
-<!doctype html><html lang="zh-CN"><head>
+<!doctype html><html lang="{{lang}}"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/reader.css">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>{{doc.title or doc.author or 'AI ReadBridge'}}</title></head>
 <body><main><article><header>
 <h1>{{doc.title or doc.author or 'AI ReadBridge'}}</h1>
-<p>{{byline(doc)}}</p><a href="{{doc.url}}" rel="noreferrer">原文 {{doc.url}}</a>
+<p>{{byline(doc)}}</p><a href="{{doc.url}}" rel="noreferrer">{{tr('原文')}} {{doc.url}}</a>
 <p>{{doc.status}} · {{doc.source}}</p>
 </header>
 {% include 'body.html' %}

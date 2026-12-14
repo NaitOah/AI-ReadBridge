@@ -217,7 +217,7 @@ async def fetch(url, *, image=False):
         cookie_jar=aiohttp.DummyCookieJar(),
         auto_decompress=False,
         timeout=aiohttp.ClientTimeout(total=9, connect=5),
-        headers={"Accept-Encoding": "gzip", "User-Agent": "AI-ReadBridge/0.1.0"},
+        headers={"Accept-Encoding": "gzip", "User-Agent": "AI-ReadBridge/0.2.0"},
     ) as client:
         for hop in range(4):
             if image and urlsplit(url).hostname != "pbs.twimg.com":

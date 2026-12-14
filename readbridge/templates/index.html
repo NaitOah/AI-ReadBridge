@@ -2,19 +2,19 @@
 {% block layout %}home{% endblock %}
 {% block body %}
 <form id="resolve" class="resolve">
-{{icon('link')}}<input type="url" name="url" id="url" aria-label="原文链接" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="粘贴 X 或其他网页链接" required>
-<button class="primary"><span>解析</span>{{icon('return')}}</button>
+{{icon('link')}}<input type="url" name="url" id="url" aria-label="{{tr('原文链接')}}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="{{tr('粘贴 X 或其他网页链接')}}" required>
+<button class="primary"><span>{{tr('解析')}}</span>{{icon('return')}}</button>
 </form>
-<div class="bar sub"><span id="progress" aria-live="polite"></span><button data-import>{{icon('plus')}}手动导入</button></div>
+<div class="bar sub"><span id="progress" aria-live="polite"></span><button data-import>{{icon('plus')}}{{tr('手动导入')}}</button></div>
 <section class="history">
-<div class="bar"><h2>最近解析{% if items %}<small>{{items|length}}</small>{% endif %}</h2>{% if items %}<button id="clear">清空记录</button>{% endif %}</div>
+<div class="bar"><h2>{{tr('最近解析')}}{% if items %}<small>{{items|length}}</small>{% endif %}</h2>{% if items %}<button id="clear">{{tr('清空记录')}}</button>{% endif %}</div>
 {% for d in items %}
 <a class="row" href="/read/{{d.id}}">
 <span class="file">{{icon('file')}}</span>
-<div class="description"><strong>{{d.title or d.text[:100] or d.canonical_url}}</strong><small>{{d.author or d.platform.upper()}}<b>·</b>{{{'article':'X Article','long_tweet':'长帖','tweet':'帖子','web':'网页'}[d.kind]}}</small></div>
+<div class="description"><strong>{{d.title or d.text[:100] or d.canonical_url}}</strong><small>{{d.author or d.platform.upper()}}<b>·</b>{{{'article':'X Article','long_tweet':tr('长帖'),'tweet':tr('帖子'),'web':tr('网页')}[d.kind]}}</small></div>
 <time datetime="{{d.resolved_at}}">{{d.resolved_at[:10]}}</time>
 {{status(d.status)}}{{icon('open')}}
 </a>
-{% else %}<p class="empty">暂无解析记录</p>{% endfor %}
+{% else %}<p class="empty">{{tr('暂无解析记录')}}</p>{% endfor %}
 </section>
 {% endblock %}
