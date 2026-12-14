@@ -1,0 +1,39 @@
+name: 读取或分享失败 · Bug report
+description: Report missing text, image order, a shortcut error or an export problem.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        只提交可公开的最小示例。请去除追踪参数，不要粘贴配对码、私人截图、文章全文或登录信息。
+        Use a public example with tracking parameters removed. Never post credentials or private content.
+  - type: dropdown
+    id: entry
+    attributes:
+      label: 入口 · Where did it happen?
+      options:
+        - X 快传 / X Quick Share
+        - X 传给 AI / Full preview
+        - Local reader / API
+        - Safari / Browser extension
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: 系统、应用和版本 · OS, app and release
+      placeholder: iOS, X, AI ReadBridge v0.1.0
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤与预期结果 · Steps and expected result
+      description: A synthetic example or a public canonical URL is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果 · What happened?
+      description: Include a short error message or the missing section. Omit private details.
+    validations:
+      required: true

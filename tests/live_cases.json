@@ -1,0 +1,221 @@
+[
+  {
+    "url": "https://x.com/thedankoe/status/2132159151375876178",
+    "expected": "article",
+    "ref": "primary",
+    "article_id": "2132157682358644736",
+    "title": "I'm 30. If you feel lost in your 20s, read this",
+    "blocks": 134,
+    "images": 6,
+    "chars_no_whitespace": 16148,
+    "body_sha256": "6af129bfbfae72e38fcc24388f3a5ee7cfcb759e408cb306aa452623d14cf079"
+  },
+  {
+    "url": "https://x.com/thedankoe/status/2010751592346030461",
+    "expected": "article",
+    "ref": "koe",
+    "article_id": "2010742786430021632",
+    "title": "How to fix your entire life in 1 day",
+    "blocks": 218,
+    "images": 3,
+    "chars_no_whitespace": 25304,
+    "body_sha256": "1f6bd5c01d63acd2d12278e70cc6497fede518533aaf0d4e880f6cdab4301a34"
+  },
+  {
+    "url": "https://x.com/trq212/status/2024574133011673516",
+    "expected": "article",
+    "ref": "defuddle",
+    "article_id": "2024543492064882688",
+    "title": "Lessons from Building Claude Code: Prompt Caching Is Everything ",
+    "blocks": 49,
+    "images": 3,
+    "chars_no_whitespace": 6253,
+    "body_sha256": "58d462205b6d6002a77b63f75d60440fd0ed04a080311f0c7b6c5ddc4e2d1777"
+  },
+  {
+    "url": "https://x.com/ysk_en/status/2017479252573356035",
+    "expected": "article",
+    "ref": "japanese",
+    "article_id": "2017449069078319105",
+    "title": "ClaudeのためのSkills構築の完全ガイド (非公式日本語訳版)",
+    "blocks": 577,
+    "images": 26,
+    "markdown_blocks": 34,
+    "chars_no_whitespace": 25699,
+    "body_sha256": "5694d3fc4052c6e38c9d9a0ba42349828f8edc9dea09ecc4ef25978d3a0b9a04"
+  },
+  {
+    "url": "https://x.com/XOpenSource/status/2087951962004230428",
+    "expected": "article",
+    "ref": "xtract",
+    "article_id": "2087916177259388928",
+    "title": "Open-sourcing the For You timeline",
+    "blocks": 12,
+    "images": 1,
+    "chars_no_whitespace": 1862,
+    "body_sha256": "e0586dac35e1a5f71e4e7ad397e3af646bdea88fd0d5a30418bd6534fda2fa58"
+  },
+  {
+    "url": "https://x.com/0xRicker/status/2035334040216113631",
+    "expected": "article",
+    "ref": "digits",
+    "article_id": "2034702043743444992",
+    "title": "I Simulated 10,000 Polymarket Seasons. Only 3 Strategies Survived",
+    "blocks": 59,
+    "images": 6,
+    "videos": 2,
+    "markdown_blocks": 1,
+    "chars_no_whitespace": 6442,
+    "body_sha256": "5f84e9fda0731950aabbb076188740e28f0084c880845d0a992f21f9fe463891"
+  },
+  {
+    "url": "https://x.com/karpathy/status/1886192184808149383",
+    "expected": "long_tweet",
+    "ref": "vibe",
+    "chars_no_whitespace": 813,
+    "body_sha256": "d1ab2ac33db354afa41fd9fae9c1c30c95d319bd87fbb412b9d1bebaec772edc"
+  },
+  {
+    "url": "https://x.com/karpathy/status/2015883857489522876",
+    "expected": "long_tweet",
+    "ref": "notes",
+    "chars_no_whitespace": 5317,
+    "body_sha256": "bbdca5808da95c092989e3b17d13d46abf19697781644c7630e490c8fafed65a"
+  },
+  {
+    "url": "https://x.com/karpathy/status/2004607146781278521",
+    "expected": "long_tweet",
+    "ref": "programming",
+    "chars_no_whitespace": 949,
+    "body_sha256": "0ae7372550d9247cc614dca9ed6e2d9804696bbd37b9712dfcdf6c12b4e6e639"
+  },
+  {
+    "url": "https://x.com/thieunguyen_it/status/2021461660310044828",
+    "expected": "long_tweet",
+    "ref": "defuddle",
+    "images": 1,
+    "chars_no_whitespace": 439,
+    "body_sha256": "037bed95f0a1ac7dec3261aef703bf311a9d8fb75742e1be764e286380282efc"
+  },
+  {
+    "url": "https://x.com/JKEnglish_ielts/status/1720694816835801584",
+    "expected": "long_tweet",
+    "ref": "media",
+    "images": 4,
+    "chars_no_whitespace": 4243,
+    "body_sha256": "8c369314174c4b715b1fd6c33a9764d62793a1ad82c3a089e4a4761204bfb279"
+  },
+  {
+    "url": "https://x.com/NASA/status/1799439218734670189",
+    "expected": "long_tweet",
+    "ref": "entities",
+    "videos": 1,
+    "chars_no_whitespace": 264,
+    "body_sha256": "2e9123a2c2e8855158cc8eb42fbcd6460fef587186eabfc197a8b74ac6b7ce52"
+  },
+  {
+    "url": "https://x.com/jack/status/20",
+    "expected": "tweet",
+    "ref": "first",
+    "chars_no_whitespace": 20,
+    "body_sha256": "bfbbea9cfa5511da0041d3ad9b17bb0e5a23e21698938bb7041bd4ffe3d9f4ba"
+  },
+  {
+    "url": "https://x.com/OpenAI/status/1727206187077370115",
+    "expected": "tweet",
+    "ref": "openai",
+    "chars_no_whitespace": 218,
+    "body_sha256": "4d3b8d97466276234eeac97597b4959bb3f3225d8de71da478b88e6900e1ae42"
+  },
+  {
+    "url": "https://x.com/XDevelopers/status/1228393702244134912",
+    "expected": "tweet",
+    "ref": "lookup",
+    "chars_no_whitespace": 72,
+    "body_sha256": "5e09e94ccb74212f949933a2678ba0d19122cfcb84a21be076baff5e9ed704d9"
+  },
+  {
+    "url": "https://x.com/rauchg/status/1683923041825472512",
+    "expected": "tweet",
+    "ref": "quote",
+    "quote_id": "1683920951807971329",
+    "quote_sha256": "636be52dab52d6022053b17e18705bce6c2ec934e3cc976663ecc6f17e953b1c",
+    "chars_no_whitespace": 193,
+    "body_sha256": "17359f47901c80ccbb274cc2e38a50af678b121f2e8a3aee77a7c42b813c3f88"
+  },
+  {
+    "url": "https://x.com/naval/status/1002103360646823936",
+    "expected": "tweet",
+    "ref": "threads",
+    "thread_replies": 40,
+    "reply_ids_sha256": "e039ec911d03aa9acd566788694cc88ea5c66e36796c43624ecd18b0c9f747f7",
+    "chars_no_whitespace": 34,
+    "body_sha256": "96560d5cc22f4a1a23ada64b58d80a980756bd576978079f115fb80c4d3572f1"
+  },
+  {
+    "url": "https://x.com/JamesClear/status/1059504529111158784",
+    "expected": "tweet",
+    "ref": "threads",
+    "thread_replies": 50,
+    "reply_ids_sha256": "2f0edd3afdaf1cc7a25e25bd7e779daf3f91f298fbaf8c7aece922b30fdefa9f",
+    "chars_no_whitespace": 231,
+    "body_sha256": "16affabb29e9a87099a708097821ebf600b671ad6f0f27489a066b120ca3145e"
+  },
+  {
+    "url": "https://x.com/BarackObama/status/896523232098078720",
+    "expected": "tweet",
+    "ref": "obama",
+    "images": 1,
+    "thread_replies": 2,
+    "reply_ids_sha256": "6690050ea3e1f137c16fdd00bf2bd6c3778e9b8b5504afb911c867c894295315",
+    "chars_no_whitespace": 89,
+    "body_sha256": "3500467cefa9207fa93ddb6ce73703c1602c9fb772d752b73d16f84811bc6754"
+  },
+  {
+    "url": "https://x.com/SpaceX/status/1712871001254777086",
+    "expected": "tweet",
+    "ref": "media",
+    "images": 2,
+    "chars_no_whitespace": 102,
+    "body_sha256": "1654e3d236450380f74eacfd3161ca930f95d2ed468b8ecc45af0431974ef209"
+  },
+  {
+    "url": "https://x.com/SpaceX/status/1798792222743122164",
+    "expected": "tweet",
+    "ref": "media",
+    "images": 1,
+    "videos": 1,
+    "chars_no_whitespace": 216,
+    "body_sha256": "23c80e3d9b475458738368eb67fc302d776fc4f9ed70d93d330f9fef6b836c1d"
+  },
+  {
+    "url": "https://x.com/AlNassrFC/status/2057610994122166373",
+    "expected": "tweet",
+    "ref": "entities",
+    "videos": 1,
+    "chars_no_whitespace": 2,
+    "body_sha256": "1825f8f7ba1844cfde58eb679b30696c2a8463e9381749ae88a3942776c968cf"
+  },
+  {
+    "url": "https://x.com/BarackObama/status/1870259429939265921",
+    "expected": "tweet",
+    "ref": "songs",
+    "images": 1,
+    "chars_no_whitespace": 144,
+    "body_sha256": "a7e15b9a6beaceceafe7e20c698bd31fee4f98398ac77067c1e8ef046fdaecb0"
+  },
+  {
+    "url": "https://x.com/realDonaldTrump/status/869766994899468288",
+    "expected": "unavailable",
+    "ref": "covfefe",
+    "oembed": 404,
+    "fxtwitter": 404
+  },
+  {
+    "url": "https://x.com/dangeredwolf/status/1548117889437208581",
+    "expected": "unavailable",
+    "ref": "legacy",
+    "oembed": 404,
+    "fxtwitter": 404
+  }
+]

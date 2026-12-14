@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 318" width="1200" height="318" role="img" aria-labelledby="title desc">
+  <title id="title">AI ReadBridge</title>
+  <desc id="desc">X posts, articles and screenshot text become a Markdown file you can share.</desc>
+  <defs>
+    <linearGradient id="paper" x2="100%" y2="25%">
+      <stop stop-color="#f6f8ff"/><stop offset=".55" stop-color="#eef3ff"/><stop offset="1" stop-color="#dee8ff"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="100%" y2="100%">
+      <stop stop-color="#5681ff"/><stop offset="1" stop-color="#1d45fb"/>
+    </linearGradient>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#6686d5" opacity=".35"/>
+    </pattern>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="220%">
+      <feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#163477" flood-opacity=".18"/>
+    </filter>
+    <clipPath id="outer"><rect width="1200" height="318" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#outer)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif">
+    <rect width="1200" height="318" fill="url(#paper)"/>
+    <rect x="642" width="558" height="318" fill="url(#grid)"/>
+    <g transform="translate(65 84) scale(1.85)" fill="#2856ff">
+      <path d="M2 7.4q0-1.8 1.8-1.3l12.9 3.7q1.8.5 1.8 2.4v21.1q0 1.3-1.4.9L3.8 30.4Q2 30 2 28.1Z"/>
+      <path d="M21.5 12.2q0-1.9 1.8-2.4l12.9-3.7Q38 5.6 38 7.4v9.2l-16.5 4.8ZM21.5 24.8 38 20v8.1q0 1.9-1.8 2.3l-13.3 3.8q-1.4.4-1.4-.9Z"/>
+    </g>
+    <text x="151" y="145" font-size="71" font-weight="750" fill="#131c39" letter-spacing="-3">AI ReadBridge</text>
+    <text x="69" y="211" font-size="31" font-weight="500" fill="#405179">From X to shareable Markdown.</text>
+    <g transform="translate(703 59) rotate(-9 81 96)" filter="url(#shadow)">
+      <rect width="176" height="199" rx="18" fill="#16213b"/>
+      <circle cx="35" cy="35" r="14" fill="#98adf9"/>
+      <path d="M61 30h72M61 42h41" stroke="#98adf9" stroke-width="6" stroke-linecap="round"/>
+      <path d="M25 72h123M25 88h104M25 104h71" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      <rect x="21" y="125" width="133" height="53" rx="6" fill="#40558b"/>
+      <circle cx="44" cy="140" r="6" fill="#acc7ff"/>
+      <path d="m29 170 38-27 19 14 20-19 40 32" fill="#889fe5"/>
+    </g>
+    <g transform="translate(936 44) rotate(8 85 106)" filter="url(#shadow)">
+      <path d="M17 0H130L177 47V198Q177 215 160 215H17Q0 215 0 198V17Q0 0 17 0" fill="white"/>
+      <path d="M130 0v32q0 15 15 15h32" fill="#b7caff"/>
+      <text x="21" y="73" font-size="42" font-weight="750" fill="#2856ff" letter-spacing="-1.5">.md</text>
+      <path d="M26 100h121M26 118h91M26 138h113" stroke="#cedaf8" stroke-width="8" stroke-linecap="round"/>
+      <path d="M25 166v26M40 171h93M40 187h66" stroke="#789dff" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(903 160)" filter="url(#shadow)">
+      <circle r="39" fill="url(#blue)" stroke="#fff" stroke-width="5"/>
+      <path d="M-15 0h30M2-13 15 0 2 13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+:root{color-scheme:light dark;--paper:#fff;--ink:#18181a;--link:#234ee7;--line:#dddde2}
+@media(prefers-color-scheme:dark){:root{--paper:#101012;--ink:#efeff2;--link:#8ba5ff;--line:#35353a}}
+body{background:var(--paper);color:var(--ink);margin:0}
+article{max-width:710px;padding:36px 20px 88px;margin:auto;font:18px/1.7 Georgia,serif;overflow-wrap:anywhere}
+header,aside,.reply>a{font:14px/1.6 system-ui,sans-serif}
+header{margin-bottom:28px;border-bottom:1px solid var(--line)}
+h1,h2,h3{font:650 1.4em/1.28 system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(28px,5vw,42px)}
+a{color:var(--link);text-underline-offset:3px}
+img{display:block;max-width:100%;height:auto;margin:auto}
+blockquote{padding-left:20px;margin:20px 0;border-left:3px solid var(--line)}
+pre{white-space:pre-wrap}

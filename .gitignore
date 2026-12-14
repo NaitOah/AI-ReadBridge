@@ -1,0 +1,37 @@
+.venv/
+.local/
+__pycache__/
+*.py[cod]
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+*.sqlite*
+*.log
+*.xcuserstate
+xcuserdata/
+DerivedData/
+
+# Personal exports, screenshots, local captures and test runs
+/samples/
+/verification/
+/ios/replay*.json
+*.res
+*.har
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.mobileprovision
+pairing.txt
+*.db
+*.db-*
+*.pid
+*.xcarchive/
+*.ipa
+*.shortcut
+!/ios/AI ReadBridge Safari.shortcut
+!/ios/AI ReadBridge.shortcut
+!/ios/ReadBridge Input Check.shortcut
+!/ios/X 传给 AI.shortcut
+!/ios/X 快传.shortcut
