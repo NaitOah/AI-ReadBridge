@@ -7,7 +7,7 @@
 ## Start on iPhone
 
 1. Download [X Quick Share](https://github.com/NaitOah/AI-ReadBridge/releases/latest/download/X-Quick-Share.shortcut). Open it in Files, review its actions and add it to Shortcuts. The menus are in Chinese.
-2. In the X app, open a public post. Tap **Share → Share Post via… → X 快传** (the imported name may be **X-Quick-Share**).
+2. In the X app, open a public post. Tap **Share → Share Post via… → X 快传**.
 3. Check the handle and opening line, choose an option below, then select a receiving app where applicable.
 
 | Shortcut menu | What it does |
@@ -35,7 +35,12 @@ The reader stores history in `.local/` and listens on loopback by default. Set `
 
 ## What has been tested?
 
-The local service passed completeness checks on **22 of 23 readable cases** in a [25-link regression set](tests/live_cases.json). A thread with missing quotes was marked partial. Both unavailable controls failed as expected. These results apply to this sample. The 11-photo OCR flow reached the macOS share sheet. The maintainer also tested and approved the updated X Quick Share shortcut on an iPhone.
+The local service was tested on [25 X links](docs/CASES.md).
+
+- **Content completeness** · 22 of 23 readable posts passed. One thread was marked `Partial` because some quoted posts were missing.
+- **Unavailable links · 2/2 passed** · ReadBridge correctly flagged a deleted post and another post that returned HTTP 404 on public requests.
+
+The maintainer tested and approved the updated X Quick Share shortcut on an iPhone. The 11-photo OCR flow also reached the macOS share sheet.
 
 [Full test report](TEST-REPORT.md) · [Contributing](CONTRIBUTING.md) · [Report a bug](https://github.com/NaitOah/AI-ReadBridge/issues/new/choose)
 

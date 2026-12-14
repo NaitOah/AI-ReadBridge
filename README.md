@@ -9,7 +9,7 @@
 
 ## iPhone 上直接用
 
-1. **[下载「X 快传」](https://github.com/NaitOah/AI-ReadBridge/releases/latest/download/X-Quick-Share.shortcut)**，从“文件”打开，检查动作并添加。若名称显示为 `X-Quick-Share`，可改为「X 快传」。
+1. **[下载「X 快传」](https://github.com/NaitOah/AI-ReadBridge/releases/latest/download/X-Quick-Share.shortcut)**，从“文件”打开，检查动作并添加。
 2. 在 X App 打开一条公开帖子，点 **分享 → 通过其他方式分享 → X 快传**。不用切到 Safari，也不用运行电脑。
 3. 核对账号和开头，选择分享方式，再选 ChatGPT 或其他能接收对应格式的应用。
 
@@ -55,7 +55,10 @@ curl --fail-with-body http://127.0.0.1:8765/api/resolve \
 
 ## 能读到多少？
 
-在 [25 条公开链接](docs/CASES.md)的本地服务测试中，23 条可读样本有 **22 条通过完整性校验**。一条线程缺少部分引用，被标为 `Partial`。另两条不可读对照均返回 `Failed`。一篇长文的 134 个正文块拼接后与原站文本逐字相同。
+本地服务测试了 [25 条 X 链接](docs/CASES.md)。
+
+- **正文完整性**　23 条可读样本中，22 条通过校验，1 条线程因缺少部分引用被标为 `Partial`。其中一篇长文的 134 个正文块拼接后与原站文本逐字相同。
+- **失效链接识别 · 2/2 通过**　1 条原帖已删除，另 1 条公开访问时返回 404。ReadBridge 正确识别了这两条失效链接。
 
 这是一次固定样本测试。**新版「X 快传」已经由项目维护者在 iPhone 真机验收通过。** Mac 端另行验证了 11 张图片的识别流程。[查看分项结果与复测方法](TEST-REPORT.md)
 

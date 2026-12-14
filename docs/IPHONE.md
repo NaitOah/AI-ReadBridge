@@ -6,7 +6,7 @@
 
 ## 安装与使用
 
-1. 在 iPhone 上下载所选的 `.shortcut` 文件。若打开的是 GitHub 文件页，点 **Download raw file**。在“文件”App 中打开下载项，检查动作并阅读第三方联网说明。若同意，保留“仅限公开帖子”，点“添加快捷指令”。若导入名显示为 `X-Quick-Share`，可改名为「X 快传」。参见 [Apple 的文件共享说明](https://support.apple.com/zh-cn/guide/shortcuts/-apdf01f8c054/ios)。
+1. 在 iPhone 上下载所选的 `.shortcut` 文件。若打开的是 GitHub 文件页，点 **Download raw file**。在“文件”App 中打开下载项，检查动作并阅读第三方联网说明。若同意，保留“仅限公开帖子”，点“添加快捷指令”。参见 [Apple 的文件共享说明](https://support.apple.com/zh-cn/guide/shortcuts/-apdf01f8c054/ios)。
 2. 在 X App **点原帖的分享按钮**，再点[通过其他方式分享…](https://help.x.com/en/using-x/share-a-post)，在系统共享表单中选「X 快传」。直接点快捷指令图标不会传入帖子。
 3. 首次联网时核对域名 `api.fxtwitter.com`。确认菜单中的账号和开头片段，再选一种交付方式。菜单只显示开头，分享内容包含提取到的整份主帖。
 

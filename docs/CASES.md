@@ -31,14 +31,21 @@
 | [21](https://x.com/SpaceX/status/1798792222743122164) | 普通帖 | 1 图、1 个视频 |
 | [22](https://x.com/AlNassrFC/status/2057610994122166373) | 普通帖 | 表情符号、1 个视频 |
 | [23](https://x.com/BarackObama/status/1870259429939265921) | 普通帖 | 1 图 |
-| [24](https://x.com/realDonaldTrump/status/869766994899468288) | 不可读对照 | X oEmbed 与 FxTwitter 均返回 404 |
-| [25](https://x.com/dangeredwolf/status/1548117889437208581) | 不可读对照 | X oEmbed 与 FxTwitter 均返回 404 |
+| [24](https://x.com/realDonaldTrump/status/869766994899468288) | 原帖已删除 | 正确识别为不可读，测试通过 |
+| [25](https://x.com/dangeredwolf/status/1548117889437208581) | 公开访问返回 404 | 正确识别为不可读，测试通过 |
+
+## 失效链接
+
+- 用例 24 是 [2017 年的「covfefe」帖](https://thenextweb.com/news/trump-derails-twitter-typo)。[TechCrunch 的后续报道](https://techcrunch.com/2017/05/30/covfefe/)确认作者已删除原帖。
+- 用例 25 在测试时无法公开访问。X 原帖页面、X oEmbed 和 FxTwitter 均返回 HTTP 404，具体原因未确认。
+
+两条链接都用于验证服务能否正确识别不可读的帖子。服务均按预期返回 `Failed` 和空正文，**两项测试均通过**，不计入 23 条可读样本的正文完整率。
 
 ## 基准与限制
 
 每条可读主帖均单独请求 [FxTwitter 公开接口](https://github.com/FxEmbed/FxEmbed/wiki/Status-Fetch-API) 建立正文基准。文章有 `tweet.article.content.blocks`，长帖有 `tweet.is_note_tweet=true`。第 01 条另将 X 公开页中的结构块按换行拼接，与原站 `plain_text` 逐字符比对。镜像与服务可能同源，单靠相同的哈希无法发现上游已截断的内容。
 
-第 17、18 条以 X 公开页的 `SelfThread` 回复序列为准。[线程接口](https://github.com/FxEmbed/FxEmbed/blob/main/docs/specs/fxtwitter-openapi.json) 对两例各返回前 30 条，与原站相同。第 19 条在原站只见首条回复，基准采用镜像中可通过父帖 ID 串联的两条。两个渠道都可能受分页限制。两条 404 对照只表示采样时公开不可读，无法证明具体下架原因。
+第 17、18 条以 X 公开页的 `SelfThread` 回复序列为准。[线程接口](https://github.com/FxEmbed/FxEmbed/blob/main/docs/specs/fxtwitter-openapi.json) 对两例各返回前 30 条，与原站相同。第 19 条在原站只见首条回复，基准采用镜像中可通过父帖 ID 串联的两条。两个渠道都可能受分页限制。
 
 ## 评分方法
 
